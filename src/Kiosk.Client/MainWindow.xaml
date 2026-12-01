@@ -1,12 +1,23 @@
-﻿<Window x:Class="Kiosk.Client.MainWindow"
+<Window x:Class="Kiosk.Client.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:Kiosk.Client"
-        mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
+        Title="Kiosk" Width="540" Height="980"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BgBrush}"
+        FontFamily="{StaticResource AppFont}"
+        PreviewMouseDown="OnAnyInput">
 
-    </Grid>
+    <Viewbox Stretch="Uniform">
+        <Grid Width="1080" Height="1920" Background="{StaticResource BgBrush}">
+
+            <ContentControl Content="{Binding CurrentView}" Focusable="False"/>
+
+            <Border Visibility="{Binding IsToastVisible, Converter={StaticResource BoolToVis}}"
+                    IsHitTestVisible="False"
+                    HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,700"
+                    Background="{StaticResource InkBrush}" CornerRadius="44" Padding="44,24">
+                <TextBlock Text="{Binding ToastMessage}" Foreground="White" FontSize="30" FontWeight="Bold"/>
+            </Border>
+        </Grid>
+    </Viewbox>
 </Window>

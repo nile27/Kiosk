@@ -1,0 +1,100 @@
+<UserControl x:Class="Kiosk.Client.Views.StartView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="128"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="[가게 이름]" FontSize="44" FontWeight="Black"
+                   Foreground="{StaticResource InkBrush}"
+                   HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+        <Border Grid.Row="1" Margin="40,0" CornerRadius="40" Padding="64,64,64,48"
+                Background="{Binding CurrentSlide.Background}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0" HorizontalAlignment="Left" Background="#2EFFFFFF"
+                        CornerRadius="24" Padding="24,10">
+                    <TextBlock Text="{Binding CurrentSlide.Tag}" Foreground="White" FontSize="26" FontWeight="Black"/>
+                </Border>
+
+                <StackPanel Grid.Row="1" Margin="0,32,0,0">
+                    <TextBlock Text="{Binding CurrentSlide.Title}" Foreground="White" FontSize="88"
+                               FontWeight="Black" TextWrapping="Wrap"/>
+                    <TextBlock Text="{Binding CurrentSlide.Subtitle}" Foreground="#E0FFFFFF" FontSize="34"
+                               Margin="0,16,0,0" TextWrapping="Wrap"/>
+                </StackPanel>
+
+                <Border Grid.Row="2" Margin="0,32" CornerRadius="28" BorderBrush="#73FFFFFF" BorderThickness="2">
+                    <TextBlock Text="{Binding CurrentSlide.ImageText}" Foreground="#D9FFFFFF" FontSize="30"
+                               FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                </Border>
+
+                <ItemsControl Grid.Row="3" ItemsSource="{Binding Slides}" HorizontalAlignment="Center">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Button Height="16" Margin="6,0"
+                                    Command="{Binding DataContext.SelectSlideCommand, RelativeSource={RelativeSource AncestorType=ItemsControl}}"
+                                    CommandParameter="{Binding}">
+                                <Button.Style>
+                                    <Style TargetType="Button" BasedOn="{StaticResource KioskButton}">
+                                        <Setter Property="Width" Value="16"/>
+                                        <Setter Property="BorderThickness" Value="0"/>
+                                        <Setter Property="Background" Value="#73FFFFFF"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding IsCurrent}" Value="True">
+                                                <Setter Property="Width" Value="48"/>
+                                                <Setter Property="Background" Value="White"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Button.Style>
+                            </Button>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Grid>
+        </Border>
+
+        <StackPanel Grid.Row="2" Margin="40,48,40,56">
+            <TextBlock Text="주문 방법을 선택해 주세요" FontSize="40" FontWeight="Black"
+                       Foreground="{StaticResource InkBrush}" HorizontalAlignment="Center"/>
+
+            <UniformGrid Columns="2" Margin="0,28,0,0">
+                <Button Height="240" Margin="0,0,12,0" Command="{Binding StartDineInCommand}"
+                        Style="{StaticResource KioskButton}">
+                    <StackPanel HorizontalAlignment="Center">
+                        <TextBlock Text="매장" FontSize="28" Foreground="{StaticResource AccentBrush}"
+                                   FontWeight="Bold" HorizontalAlignment="Center"/>
+                        <TextBlock Text="매장에서 먹어요" FontSize="40" FontWeight="Black" Margin="0,12,0,0"/>
+                    </StackPanel>
+                </Button>
+                <Button Height="240" Margin="12,0,0,0" Command="{Binding StartTakeoutCommand}"
+                        Style="{StaticResource KioskButton}">
+                    <StackPanel HorizontalAlignment="Center">
+                        <TextBlock Text="포장" FontSize="28" Foreground="{StaticResource AccentBrush}"
+                                   FontWeight="Bold" HorizontalAlignment="Center"/>
+                        <TextBlock Text="포장해 갈게요" FontSize="40" FontWeight="Black" Margin="0,12,0,0"/>
+                    </StackPanel>
+                </Button>
+            </UniformGrid>
+
+            <TextBlock Text="화면을 터치하면 주문을 시작합니다" FontSize="24"
+                       Foreground="{StaticResource MutedBrush}" HorizontalAlignment="Center" Margin="0,28,0,0"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

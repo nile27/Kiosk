@@ -1,0 +1,106 @@
+<UserControl x:Class="Kiosk.Client.Views.BellView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <DockPanel Margin="56,40,56,48" LastChildFill="True">
+
+        <Grid DockPanel.Dock="Top">
+            <Button Content="‹  메뉴로 돌아가기" HorizontalAlignment="Left" Height="72" Padding="28,0"
+                    FontSize="26" Style="{StaticResource KioskButton}" BorderThickness="1"
+                    BorderBrush="{StaticResource LineStrongBrush}" Command="{Binding BackCommand}"/>
+            <TextBlock Text="2 / 3 단계" FontSize="26" Foreground="{StaticResource SubBrush}"
+                       HorizontalAlignment="Right" VerticalAlignment="Center"/>
+        </Grid>
+
+        <StackPanel DockPanel.Dock="Top" Margin="0,40,0,0">
+            <TextBlock Text="진동벨 번호를 입력해 주세요" FontSize="52" FontWeight="Black"
+                       Foreground="{StaticResource InkBrush}"/>
+            <TextBlock Text="진동벨 뒷면에 적힌 번호를 눌러 주세요" FontSize="28" Margin="0,12,0,0"
+                       Foreground="{StaticResource SubBrush}"/>
+        </StackPanel>
+
+        <Border DockPanel.Dock="Top" Height="160" Margin="0,40,0,0" CornerRadius="28" BorderThickness="2">
+            <Border.Style>
+                <Style TargetType="Border">
+                    <Setter Property="Background" Value="{StaticResource SurfaceBrush}"/>
+                    <Setter Property="BorderBrush" Value="{StaticResource LineBrush}"/>
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding HasNumber}" Value="True">
+                            <Setter Property="BorderBrush" Value="{StaticResource AccentBrush}"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Border.Style>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                <TextBlock Text="{Binding DisplayText}" FontSize="88" FontWeight="Black"
+                           Foreground="{StaticResource InkBrush}" VerticalAlignment="Center"/>
+                <TextBlock Text="번" FontSize="36" FontWeight="Bold" Margin="16,0,0,0"
+                           Foreground="{StaticResource SubBrush}" VerticalAlignment="Center"/>
+            </StackPanel>
+        </Border>
+
+        <UniformGrid DockPanel.Dock="Top" Columns="3" Margin="-10,30,-10,0">
+            <Button Content="1" Style="{StaticResource KeypadButton}" Command="{Binding PressKeyCommand}" CommandParameter="1"/>
+            <Button Content="2" Style="{StaticResource KeypadButton}" Command="{Binding PressKeyCommand}" CommandParameter="2"/>
+            <Button Content="3" Style="{StaticResource KeypadButton}" Command="{Binding PressKeyCommand}" CommandParameter="3"/>
+            <Button Content="4" Style="{StaticResource KeypadButton}" Command="{Binding PressKeyCommand}" CommandParameter="4"/>
+            <Button Content="5" Style="{StaticResource KeypadButton}" Command="{Binding PressKeyCommand}" CommandParameter="5"/>
+            <Button Content="6" Style="{StaticResource KeypadButton}" Command="{Binding PressKeyCommand}" CommandParameter="6"/>
+            <Button Content="7" Style="{StaticResource KeypadButton}" Command="{Binding PressKeyCommand}" CommandParameter="7"/>
+            <Button Content="8" Style="{StaticResource KeypadButton}" Command="{Binding PressKeyCommand}" CommandParameter="8"/>
+            <Button Content="9" Style="{StaticResource KeypadButton}" Command="{Binding PressKeyCommand}" CommandParameter="9"/>
+            <Button Content="전체 지움" Style="{StaticResource KeypadFunctionButton}" Command="{Binding PressKeyCommand}" CommandParameter="전체 지움"/>
+            <Button Content="0" Style="{StaticResource KeypadButton}" Command="{Binding PressKeyCommand}" CommandParameter="0"/>
+            <Button Content="지움" Style="{StaticResource KeypadFunctionButton}" Command="{Binding PressKeyCommand}" CommandParameter="지움"/>
+        </UniformGrid>
+
+        <Button DockPanel.Dock="Bottom" Height="120" Margin="0,32,0,0" Content="주문 완료" FontSize="40"
+                Command="{Binding CompleteCommand}">
+            <Button.Style>
+                <Style TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+                    <Style.Triggers>
+                        <DataTrigger Binding="{Binding HasNumber}" Value="False">
+                            <Setter Property="Background" Value="{StaticResource DisabledBrush}"/>
+                            <Setter Property="Foreground" Value="{StaticResource DisabledTextBrush}"/>
+                        </DataTrigger>
+                    </Style.Triggers>
+                </Style>
+            </Button.Style>
+        </Button>
+
+        <Border VerticalAlignment="Bottom" Background="{StaticResource SurfaceBrush}"
+                BorderBrush="{StaticResource LineBrush}" BorderThickness="1" CornerRadius="28" Padding="36,32">
+            <StackPanel>
+                <Grid>
+                    <TextBlock Text="주문 내역" FontSize="30" FontWeight="Bold" Foreground="{StaticResource InkBrush}"/>
+                    <TextBlock Text="{Binding Session.OrderTypeText}" FontSize="24" HorizontalAlignment="Right"
+                               VerticalAlignment="Bottom" Foreground="{StaticResource SubBrush}"/>
+                </Grid>
+
+                <ItemsControl ItemsSource="{Binding Session.Cart}" Margin="0,16,0,0">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="0,0,0,10">
+                                <TextBlock FontSize="26" Foreground="{StaticResource InkBrush}">
+                                    <Run Text="{Binding Menu.Name, Mode=OneWay}"/>
+                                    <Run Text="×"/>
+                                    <Run Text="{Binding Quantity, Mode=OneWay}"/>
+                                </TextBlock>
+                                <TextBlock Text="{Binding LineTotal, StringFormat={}{0:N0}원}" FontSize="26"
+                                           HorizontalAlignment="Right" Foreground="{StaticResource InkBrush}"/>
+                            </Grid>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+                <Border Height="1" Background="{StaticResource LineBrush}" Margin="0,6,0,16"/>
+
+                <Grid>
+                    <TextBlock Text="합계" FontSize="28" FontWeight="Bold" VerticalAlignment="Bottom"
+                               Foreground="{StaticResource InkBrush}"/>
+                    <TextBlock Text="{Binding Session.TotalPrice, StringFormat={}{0:N0}원}" FontSize="44"
+                               FontWeight="Black" HorizontalAlignment="Right" Foreground="{StaticResource InkBrush}"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </DockPanel>
+</UserControl>
