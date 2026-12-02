@@ -1,6 +1,11 @@
-@Kiosk.Api_HostAddress = http://localhost:5228
+@Kiosk.Api_HostAddress = http://localhost:5000
 
-GET {{Kiosk.Api_HostAddress}}/weatherforecast/
+GET {{Kiosk.Api_HostAddress}}/api/categories
+Accept: application/json
+
+###
+
+GET {{Kiosk.Api_HostAddress}}/api/menus
 Accept: application/json
 
 ###
